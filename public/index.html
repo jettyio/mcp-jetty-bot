@@ -36,7 +36,7 @@
   <p class="lede">The hosted <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server for <a href="https://jetty.io">Jetty</a>. Deploy, run, schedule and inspect runbooks from any MCP client, with nothing to install.</p>
 
   <dl class="facts">
-    <dt>Endpoint</dt><dd><code>https://mcp.jetty.bot/mcp</code></dd>
+    <dt>Endpoint</dt><dd><code>https://mcp.jetty.io/mcp</code></dd>
     <dt>Transport</dt><dd>Streamable HTTP, stateless (no sessions, JSON responses)</dd>
     <dt>Auth</dt><dd><code>Authorization: Bearer &lt;Jetty API key&gt;</code> &mdash; <a href="https://jetty.io/auth.md">how to get a key</a></dd>
     <dt>Metadata</dt><dd><a href="/.well-known/oauth-protected-resource/mcp">/.well-known/oauth-protected-resource/mcp</a></dd>
@@ -44,21 +44,21 @@
   </dl>
 
   <h2>Claude Code</h2>
-  <pre><code>claude mcp add --transport http jetty https://mcp.jetty.bot/mcp \
+  <pre><code>claude mcp add --transport http jetty https://mcp.jetty.io/mcp \
   --header "Authorization: Bearer mlc_…"</code></pre>
 
   <h2>Cursor, VS Code, Windsurf and other JSON configs</h2>
   <pre><code>{
   "mcpServers": {
     "jetty": {
-      "url": "https://mcp.jetty.bot/mcp",
+      "url": "https://mcp.jetty.io/mcp",
       "headers": { "Authorization": "Bearer mlc_…" }
     }
   }
 }</code></pre>
 
   <h2>curl</h2>
-  <pre><code>curl -sS https://mcp.jetty.bot/mcp \
+  <pre><code>curl -sS https://mcp.jetty.io/mcp \
   -H "Authorization: Bearer mlc_…" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
